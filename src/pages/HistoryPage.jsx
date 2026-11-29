@@ -1,8 +1,9 @@
 // HistoryPage.jsx - list, filter, edit and delete (FR5, FR9)
 import { useState } from 'react';
 import TransactionForm from '../components/TransactionForm';
+import ActivityRow from '../components/ActivityRow';
 import { updateTransaction, deleteTransaction } from '../services/transactionService';
-import { naira, dateInput } from '../utils/format';
+import { dateInput } from '../utils/format';
 
 export default function HistoryPage({ uid, data }) {
   const { transactions, categories } = data;
@@ -38,8 +39,8 @@ export default function HistoryPage({ uid, data }) {
 
   return (
     <section>
-      <h3>History</h3>
-      <div className="filters">
+      <h2 className="title">History</h2>
+      <div className="block filters">
         <label>From <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
         <label>To <input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
         <label>Category
@@ -62,7 +63,7 @@ export default function HistoryPage({ uid, data }) {
       {shown.length === 0 && <p className="muted">No transactions to show.</p>}
 
       {shown.map((t) => (
-        <div key={t.id} className="item">
+        <div key={t.id} className="block item">
           {editingId === t.id ? (
             <TransactionForm
               categories={categories}
@@ -77,18 +78,8 @@ export default function HistoryPage({ uid, data }) {
             />
           ) : (
             <>
-              <div className="item-main">
-                <div>
-                  <strong>{t.type === 'income' ? t.source : names[t.categoryId] || 'Unknown'}</strong>
-                  <div className="muted">
-                    {dateInput(t.date.toDate())}{t.note ? ' | ' + t.note : ''}
-                  </div>
-                </div>
-                <strong className={t.type === 'income' ? 'pos' : 'neg'}>
-                  {t.type === 'income' ? '+' : '-'} {naira(t.amount)}
-                </strong>
-              </div>
-              <div className="row">
+              <ActivityRow t={t} names={names} />
+              <div className="row end">
                 <button className="small" onClick={() => { setEditingId(t.id); setNotice(''); }}>Edit</button>
                 <button className="small danger" onClick={() => handleDelete(t.id)}>Delete</button>
               </div>
