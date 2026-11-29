@@ -16,7 +16,7 @@ export default function AddTransactionPage({ uid, categories }) {
 
   return (
     <section>
-      <h3>Add a transaction</h3>
+      <h2 className="title">Add a transaction</h2>
       {result && <p className="msg ok">Saved.</p>}
       {result && result.warning && (
         <p className={'msg ' + (result.warning.level === 'exceeded' ? 'error' : 'warn')}>
@@ -25,7 +25,9 @@ export default function AddTransactionPage({ uid, categories }) {
             : `Warning: your ${result.name} budget is at ${result.warning.percent}%.`}
         </p>
       )}
-      <TransactionForm key={formKey} categories={categories} submitLabel="Save" onSubmit={handleSave} />
+      <div className="block">
+        <TransactionForm key={formKey} categories={categories} submitLabel="Save" onSubmit={handleSave} />
+      </div>
     </section>
   );
 }

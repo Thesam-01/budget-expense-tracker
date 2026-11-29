@@ -19,20 +19,25 @@ export default function CategoriesPage({ uid, categories }) {
 
   return (
     <section>
-      <h3>Categories</h3>
-      <form onSubmit={handleAdd} className="form">
-        <label>New category
-          <input type="text" placeholder="e.g. Hostel Fees" value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <button type="submit" className="primary">Add category</button>
-        {msg && <p className={'msg ' + msg.type}>{msg.text}</p>}
-      </form>
-      {categories.map((c) => (
-        <div key={c.id} className="item item-main">
-          <strong>{c.name}</strong>
-          <span className="muted">{c.isDefault ? 'default' : 'custom'}</span>
-        </div>
-      ))}
+      <h2 className="title">Categories</h2>
+      <div className="block">
+        <form onSubmit={handleAdd} className="form">
+          <label>New category
+            <input type="text" placeholder="e.g. Hostel Fees" value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <button type="submit" className="primary">Add category</button>
+          {msg && <p className={'msg ' + msg.type}>{msg.text}</p>}
+        </form>
+      </div>
+      <div className="block">
+        {categories.map((c) => (
+          <div key={c.id} className="activity">
+            <span className="avatar">{c.name.charAt(0).toUpperCase()}</span>
+            <div className="activity-text"><strong>{c.name}</strong></div>
+            <span className="tag">{c.isDefault ? 'default' : 'custom'}</span>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

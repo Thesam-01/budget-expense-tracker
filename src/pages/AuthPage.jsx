@@ -1,6 +1,7 @@
 // AuthPage.jsx - register, log in, reset password (FR1, FR2)
 import { useState } from 'react';
 import { register, login, resetPassword } from '../services/authService';
+import { CardIcon } from '../components/Icons';
 
 export default function AuthPage() {
   const [mode, setMode] = useState('login'); // login | register | reset
@@ -27,31 +28,37 @@ export default function AuthPage() {
   }
 
   const titles = { login: 'Log in', register: 'Create account', reset: 'Reset password' };
+  const go = (m) => () => { setMode(m); setMessage(null); };
 
   return (
     <main className="auth">
+      <div className="logo"><CardIcon /></div>
       <h1>Budget and Expense Tracker</h1>
-      <h2>{titles[mode]}</h2>
-      <form onSubmit={handleSubmit} className="form">
-        <label>Email
-          <input type="email" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        {mode !== 'reset' && (
-          <label>Password
-            <input type="password" placeholder="At least 6 characters" value={password}
-              onChange={(e) => setPassword(e.target.value)} />
+      <p className="muted center-text">Track your money and stay within your budget.</p>
+
+      <div className="block">
+        <h2>{titles[mode]}</h2>
+        <form onSubmit={handleSubmit} className="form">
+          <label>Email
+            <input type="email" placeholder="name@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
-        )}
-        {message && <p className={'msg ' + message.type}>{message.text}</p>}
-        <button type="submit" className="primary" disabled={busy}>
-          {busy ? 'Please wait...' : mode === 'reset' ? 'Send reset link' : titles[mode]}
-        </button>
-      </form>
+          {mode !== 'reset' && (
+            <label>Password
+              <input type="password" placeholder="At least 6 characters" value={password}
+                onChange={(e) => setPassword(e.target.value)} />
+            </label>
+          )}
+          {message && <p className={'msg ' + message.type}>{message.text}</p>}
+          <button type="submit" className="primary" disabled={busy}>
+            {busy ? 'Please wait...' : mode === 'reset' ? 'Send reset link' : titles[mode]}
+          </button>
+        </form>
+      </div>
 
       <div className="links">
-        {mode !== 'login' && <button className="link" onClick={() => { setMode('login'); setMessage(null); }}>Back to log in</button>}
-        {mode === 'login' && <button className="link" onClick={() => { setMode('register'); setMessage(null); }}>New here? Register</button>}
-        {mode === 'login' && <button className="link" onClick={() => { setMode('reset'); setMessage(null); }}>Forgot password?</button>}
+        {mode !== 'login' && <button className="link" onClick={go('login')}>Back to log in</button>}
+        {mode === 'login' && <button className="link" onClick={go('register')}>New here? Register</button>}
+        {mode === 'login' && <button className="link" onClick={go('reset')}>Forgot password?</button>}
       </div>
     </main>
   );

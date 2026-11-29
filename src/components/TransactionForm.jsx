@@ -26,7 +26,7 @@ export default function TransactionForm({ categories, initial, lockType, submitL
   return (
     <form onSubmit={handleSubmit} className="form">
       {!lockType && (
-        <div className="toggle">
+        <div className="seg">
           <button type="button" className={values.type === 'expense' ? 'on' : ''}
             onClick={() => setValues({ ...values, type: 'expense' })}>Expense</button>
           <button type="button" className={values.type === 'income' ? 'on' : ''}
@@ -35,7 +35,7 @@ export default function TransactionForm({ categories, initial, lockType, submitL
       )}
 
       <label>Amount (NGN)
-        <input type="number" min="0" step="0.01" inputMode="decimal" placeholder="0.00"
+        <input className="amount" type="number" min="0" step="0.01" inputMode="decimal" placeholder="0.00"
           value={values.amount} onChange={change('amount')} />
       </label>
 

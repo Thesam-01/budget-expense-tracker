@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { onUserChange, logout } from './services/authService';
 import { useData } from './hooks/useData';
 import Nav from './components/Nav';
+import { LogoutIcon } from './components/Icons';
 import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
 import AddTransactionPage from './pages/AddTransactionPage';
@@ -20,15 +21,22 @@ export default function App() {
   if (user === undefined) return <p className="center">Loading...</p>;
   if (!user) return <AuthPage />;
 
+  const name = user.email ? user.email.split('@')[0] : 'there';
+
   return (
     <div className="app">
       <header className="top">
-        <strong>Budget Tracker</strong>
-        <button className="small" onClick={() => { logout(); setPage('home'); }}>Log out</button>
+        <div className="greeting">
+          <span className="muted">Hello,</span>
+          <strong>{name}</strong>
+        </div>
+        <button className="icon-btn" aria-label="Log out" title="Log out" onClick={() => { logout(); setPage('home'); }}>
+          <LogoutIcon />
+        </button>
       </header>
 
       <main className="content">
-        {page === 'home' && <DashboardPage data={data} />}
+        {page === 'home' && <DashboardPage data={data} onNavigate={setPage} />}
         {page === 'add' && <AddTransactionPage uid={user.uid} categories={data.categories} />}
         {page === 'history' && <HistoryPage uid={user.uid} data={data} />}
         {page === 'budgets' && <BudgetsPage uid={user.uid} data={data} />}
